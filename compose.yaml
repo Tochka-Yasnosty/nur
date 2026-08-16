@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    environment:
+      ML_INFERENCE_BACKEND: ${ML_INFERENCE_BACKEND:-mock}
+      ML_ALLOW_MOCK_FALLBACK: ${ML_ALLOW_MOCK_FALLBACK:-true}
+      ML_MODEL_PATH: ${ML_MODEL_PATH:-/models/best_model.pth}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ${MODEL_DIR:-./models}:/models:ro

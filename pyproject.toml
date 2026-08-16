@@ -1,0 +1,51 @@
+[project]
+name = "clearbrain-ct"
+version = "0.1.0"
+description = "Research pipeline and API prototype for non-contrast head CT analysis"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.116,<1",
+    "httpx>=0.28,<1",
+    "pydantic-settings>=2.10,<3",
+    "requests>=2.32,<3",
+    "uvicorn>=0.35,<1",
+]
+
+[project.optional-dependencies]
+ml = [
+    "itk>=5.4,<6",
+    "joblib>=1.5,<2",
+    "lightly>=1.5,<2",
+    "lightning>=2.5,<3",
+    "matplotlib>=3.10,<4",
+    "monai>=1.5,<2",
+    "nibabel>=5.3,<6",
+    "numpy>=2.2,<3",
+    "onnx>=1.18,<2",
+    "onnxruntime>=1.22,<2",
+    "pandas>=2.3,<4",
+    "pydicom>=3,<4",
+    "pyyaml>=6,<7",
+    "scikit-learn>=1.7,<2",
+    "scipy>=1.16,<2",
+    "simpleitk>=2.5,<3",
+    "tensorboard>=2.20,<3",
+    "torch>=2.8,<3",
+    "torchvision>=0.23,<1",
+    "tqdm>=4.67,<5",
+]
+s3 = ["boto3>=1.40,<2"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4,<10",
+    "ruff>=0.12,<1",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+exclude = ["ml/gatekeeper/training", "ml/hemorrhage/training"]
